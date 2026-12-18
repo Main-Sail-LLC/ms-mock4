@@ -6,7 +6,7 @@ Author URI: https://www.mainsailgroup.com
 Description: Custom hand-coded theme for Main Sail — the "Operations Center" design system (Bridge Blue accent, Outfit + Source Sans 3, tinted-teal shadows). Hybrid architecture: 11 marketing pages rendered pixel-exact by hardcoded, router-owned templates; Operations pages (cmmc-2-0, corporate-compliance, main-sail-bwxt and any future page) are native WordPress Pages edited in Gutenberg and auto-branded via theme.json. No page builder, no paid plugins.
 Version: 1.0.0
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 8.0
 License: Proprietary — Main Sail Group. All rights reserved.
 Text Domain: main-sail
