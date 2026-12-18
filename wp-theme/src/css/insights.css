@@ -337,7 +337,7 @@ a.insight-kicker:focus-visible {
 }
 
 .insight-lead {
-	max-width: 1080px;
+	max-width: 760px; /* Same box as .insight-column, so the image and text edges align. */
 	margin: 0 auto var(--space-2xl);
 	padding: 0 var(--space-lg);
 }

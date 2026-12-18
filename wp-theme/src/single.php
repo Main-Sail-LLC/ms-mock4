@@ -47,7 +47,7 @@ while ( have_posts() ) :
 					'full',
 					array(
 						'class'   => 'insight-lead-img',
-						'sizes'   => '(min-width: 1120px) 1080px, 100vw',
+						'sizes'   => '(min-width: 760px) 712px, 100vw',
 						'loading' => 'eager',
 					)
 				);
