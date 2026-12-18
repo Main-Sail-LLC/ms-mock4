@@ -26,6 +26,7 @@ define( 'MAINSAIL_HOME', untrailingslashit( (string) wp_parse_url( home_url(), P
 require_once MAINSAIL_DIR . '/inc/router.php';
 require_once MAINSAIL_DIR . '/inc/redirects.php';
 require_once MAINSAIL_DIR . '/inc/contact-form.php';
+require_once MAINSAIL_DIR . '/inc/insights.php';
 
 /**
  * Theme setup.
@@ -93,14 +94,36 @@ function mainsail_enqueue() {
 	// heading renders under the header at the wrong size. Detect a themed content page by the
 	// queried object's slug, NOT the request path: a draft Preview is served at ?page_id=…
 	// (empty path), where the path-based router check misfires and would suppress this stylesheet.
-	$queried              = get_queried_object();
-	$is_marketing_owned   = ( $queried instanceof WP_Post ) && array_key_exists( $queried->post_name, mainsail_marketing_map() );
-	if ( is_404() || ( is_page() && ! $is_marketing_owned ) ) {
+	// Every theme-rendered (non-marketing) view needs it: Pages, the 404, blog posts and their
+	// Previews (?p=…), the Insights listing, search results and any fallback view.
+	$queried            = get_queried_object();
+	$is_marketing_owned = ( $queried instanceof WP_Post ) && 'page' === $queried->post_type && array_key_exists( $queried->post_name, mainsail_marketing_map() );
+	$is_theme_view      = is_404() || mainsail_is_insights_index() || is_singular( 'post' ) || is_search() || is_archive()
+		|| ( is_page() && ! $is_marketing_owned );
+	if ( $is_theme_view ) {
 		wp_enqueue_style(
 			'mainsail-ops',
 			MAINSAIL_URI . '/css/ops-pages.css',
 			array( 'mainsail-styles' ),
 			mainsail_asset_ver( 'css/ops-pages.css' )
+		);
+	}
+
+	if ( mainsail_is_insights_index() || is_singular( 'post' ) ) {
+		wp_enqueue_style(
+			'mainsail-insights',
+			MAINSAIL_URI . '/css/insights.css',
+			array( 'mainsail-ops' ),
+			mainsail_asset_ver( 'css/insights.css' )
+		);
+	}
+
+	// Logged-in editors: the fixed site header would sit under the fixed WP admin bar and be
+	// clipped (it was in the first test-post Preview). Push it below the bar.
+	if ( is_admin_bar_showing() ) {
+		wp_add_inline_style(
+			'mainsail-styles',
+			'.site-header{top:32px}@media screen and (max-width:782px){.site-header{top:46px}}@media screen and (max-width:600px){.site-header{top:0}}'
 		);
 	}
 

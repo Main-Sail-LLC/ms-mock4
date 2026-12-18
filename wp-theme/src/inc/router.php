@@ -66,7 +66,9 @@ function mainsail_current_slug() {
 function mainsail_is_router_page() {
 	$slug = mainsail_current_slug();
 	if ( '' === $slug ) {
-		return true; // Home -> front-page.php.
+		// Home -> front-page.php. Other views served at the bare root path (draft Previews at
+		// ?p=… / ?page_id=…, search at ?s=…) are not marketing pages.
+		return is_front_page() || ! ( is_singular() || is_search() || is_preview() );
 	}
 	return array_key_exists( $slug, mainsail_marketing_map() );
 }
